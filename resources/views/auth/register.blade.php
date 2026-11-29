@@ -12,15 +12,19 @@
             <h4 class="fw-bold m-0" style="color: #111827; letter-spacing: -0.5px;">Daftar Akun SanitRiver</h4>
         </div>
 
-        <form action="#" method="POST">
+        @error('general')
+            <div class="alert alert-danger py-2" style="font-size: 13.5px;">{{ $message }}</div>
+        @enderror
+
+       <form action="{{ route('register.submit') }}" method="POST">
             @csrf
             <div class="row gx-4">
-                <div class="col-6">
+                <div class="col-md-6">
                     <div class="mb-4">
                         <label class="form-label fw-semibold" style="font-size: 13px; color: #374151;">Nama Lengkap</label>
                         <div class="d-flex align-items-center w-100" style="background-color: #f3f5f9; border-radius: 10px; padding: 4px 16px;">
                             <i class="fa-regular fa-id-badge" style="color: #8c94a3; font-size: 18px;"></i>
-                            <input type="text" class="form-control border-0 shadow-none bg-transparent" name="nama_lengkap" value="{{ old('nama_lengkap') }}" placeholder="nama_pengguna atau email@domain.com" style="font-size: 14px; padding: 12px 10px; color: #111827;">
+                            <input type="text" class="form-control border-0 shadow-none bg-transparent" name="nama_lengkap" value="{{ old('nama_lengkap') }}" placeholder="Nama lengkap Anda" required style="font-size: 14px; padding: 12px 10px; color: #111827;">
                         </div>
                         @error('nama_lengkap')
                         <small class="text-danger mt-1 d-block">{{ $message }}</small>
@@ -30,9 +34,8 @@
                         <label class="form-label fw-semibold" style="font-size: 13px; color: #374151;">Username</label>
                         <div class="d-flex align-items-center w-100" style="background-color: #f3f5f9; border-radius: 10px; padding: 4px 16px;">
                             <i class="fa-regular fa-user" style="color: #8c94a3; font-size: 18px;"></i>
-                            <input type="text" class="form-control border-0 shadow-none bg-transparent" name="username" value="{{ old('username') }}" placeholder="Username pengguna" style="font-size: 14px; padding: 12px 10px; color: #111827;">
+                            <input type="text" class="form-control border-0 shadow-none bg-transparent" name="username" value="{{ old('username') }}" placeholder="Username pengguna" required style="font-size: 14px; padding: 12px 10px; color: #111827;">
                         </div>
-
                         @error('username')
                         <small class="text-danger mt-1 d-block">{{ $message }}</small>
                         @enderror
@@ -41,7 +44,7 @@
                         <label class="form-label fw-semibold" style="font-size: 13px; color: #374151;">Email</label>
                         <div class="d-flex align-items-center w-100" style="background-color: #f3f5f9; border-radius: 10px; padding: 4px 16px;">
                             <i class="fa-regular fa-envelope" style="color: #8c94a3; font-size: 18px;"></i>
-                            <input type="email" class="form-control border-0 shadow-none bg-transparent" name="email" value="{{ old('email') }}" placeholder="nama_pengguna atau email@domain.com" style="font-size: 14px; padding: 12px 10px; color: #111827;">
+                            <input type="email" class="form-control border-0 shadow-none bg-transparent" name="email" value="{{ old('email') }}" placeholder="email@domain.com" required style="font-size: 14px; padding: 12px 10px; color: #111827;">
                         </div>
                         @error('email')
                         <small class="text-danger mt-1 d-block">{{ $message }}</small>
@@ -51,8 +54,8 @@
                         <label class="form-label fw-semibold" style="font-size: 13px; color: #374151;">Kata Sandi</label>
                         <div class="d-flex align-items-center w-100" style="background-color: #f3f5f9; border-radius: 10px; padding: 4px 16px;">
                             <i class="fa-solid fa-lock" style="color: #8c94a3; font-size: 18px;"></i>
-                            <input type="password" class="form-control border-0 shadow-none bg-transparent" name="password" value="{{ old('password') }}" placeholder="••••••••" style="font-size: 14px; padding: 12px 10px; color: #111827;">
-                            <i class="fa-regular fa-eye" style="color: #8c94a3; font-size: 16px; cursor: pointer;"></i>
+                            <input type="password" id="regPassword" class="form-control border-0 shadow-none bg-transparent" name="password" placeholder="Minimal 6 karakter" required style="font-size: 14px; padding: 12px 10px; color: #111827;">
+                            <i class="fa-regular fa-eye" style="color: #8c94a3; font-size: 16px; cursor: pointer;" onclick="const p = document.getElementById('regPassword'); p.type = p.type === 'password' ? 'text' : 'password';"></i>
                         </div>
                         @error('password')
                         <small class="text-danger mt-1 d-block">{{ $message }}</small>
@@ -62,20 +65,20 @@
                         <label class="form-label fw-semibold" style="font-size: 13px; color: #374151;">Konfirmasi Kata Sandi</label>
                         <div class="d-flex align-items-center w-100" style="background-color: #f3f5f9; border-radius: 10px; padding: 4px 16px;">
                             <i class="fa-solid fa-lock" style="color: #8c94a3; font-size: 18px;"></i>
-                            <input type="password" class="form-control border-0 shadow-none bg-transparent" name="password_confirmation" value="{{ old('password_confirmation') }}" placeholder="••••••••" style="font-size: 14px; padding: 12px 10px; color: #111827;">
-                            <i class="fa-regular fa-eye" style="color: #8c94a3; font-size: 16px; cursor: pointer;"></i>
+                            <input type="password" id="regPasswordConfirm" class="form-control border-0 shadow-none bg-transparent" name="password_confirmation" placeholder="Ulangi kata sandi" required style="font-size: 14px; padding: 12px 10px; color: #111827;">
+                            <i class="fa-regular fa-eye" style="color: #8c94a3; font-size: 16px; cursor: pointer;" onclick="const p = document.getElementById('regPasswordConfirm'); p.type = p.type === 'password' ? 'text' : 'password';"></i>
                         </div>
                         @error('password_confirmation')
                         <small class="text-danger mt-1 d-block">{{ $message }}</small>
                         @enderror
                     </div>
                 </div>
-                <div class="col-6">
+                <div class="col-md-6">
                     <div class="mb-4">
                         <label class="form-label fw-semibold" style="font-size: 13px; color: #374151;">Pekerjaan</label>
                         <div class="d-flex align-items-center w-100" style="background-color: #f3f5f9; border-radius: 10px; padding: 4px 16px;">
                             <i class="fa-solid fa-briefcase" style="color: #8c94a3; font-size: 18px;"></i>
-                            <input type="text" class="form-control border-0 shadow-none bg-transparent" name="pekerjaan" value="{{ old('pekerjaan') }}" placeholder="Profesi pengguna" style="font-size: 14px; padding: 12px 10px; color: #111827;">
+                            <input type="text" class="form-control border-0 shadow-none bg-transparent" name="pekerjaan" value="{{ old('pekerjaan') }}" placeholder="Profesi pengguna (opsional)" style="font-size: 14px; padding: 12px 10px; color: #111827;">
                         </div>
                         @error('pekerjaan')
                         <small class="text-danger mt-1 d-block">{{ $message }}</small>
@@ -85,20 +88,21 @@
                         <label class="form-label fw-semibold" style="font-size: 13px; color: #374151;">Domisili</label>
                         <div class="d-flex align-items-center w-100" style="background-color: #f3f5f9; border-radius: 10px; padding: 4px 16px;">
                             <i class="fa-solid fa-location-dot" style="color: #8c94a3; font-size: 18px;"></i>
-                            <input type="text" class="form-control border-0 shadow-none bg-transparent" name="domisili" value="{{ old('domisili') }}" placeholder="Domisili atau alamat pengguna saat ini" style="font-size: 14px; padding: 12px 10px; color: #111827;">
+                            <input type="text" class="form-control border-0 shadow-none bg-transparent" name="domisili" value="{{ old('domisili') }}" placeholder="Domisili saat ini (opsional)" style="font-size: 14px; padding: 12px 10px; color: #111827;">
                         </div>
-
                         @error('domisili')
                         <small class="text-danger mt-1 d-block">{{ $message }}</small>
                         @enderror
                     </div>
                     <div class="mb-4">
                         <label class="form-label fw-semibold" style="font-size: 13px; color: #374151;">Bio Pengguna</label>
-                        <!-- Menggunakan align-items-start agar ikon tetap berada di atas untuk textarea -->
                         <div class="d-flex align-items-start w-100" style="background-color: #f3f5f9; border-radius: 10px; padding: 12px 16px;">
                             <i class="fa-regular fa-address-card mt-2" style="color: #8c94a3; font-size: 18px;"></i>
-                            <textarea class="form-control border-0 shadow-none bg-transparent" name="bio" value="{{ old('bio') }}" placeholder="tentang pengguna" rows="4" style="font-size: 14px; padding: 4px 10px; color: #111827; resize: none;"></textarea>
+                            <textarea class="form-control border-0 shadow-none bg-transparent" name="bio" placeholder="Tentang pengguna (opsional)" rows="4" style="font-size: 14px; padding: 4px 10px; color: #111827; resize: none;">{{ old('bio') }}</textarea>
                         </div>
+                        @error('bio')
+                        <small class="text-danger mt-1 d-block">{{ $message }}</small>
+                        @enderror
                     </div>
                     <div class="mb-4">
                         <label class="form-label fw-semibold" style="font-size: 13px; color: #374151;">Tanggal Lahir</label>
@@ -125,8 +129,6 @@
                 </div>
             </div>
         </form>
-
     </div>
 </div>
-
 @endsection

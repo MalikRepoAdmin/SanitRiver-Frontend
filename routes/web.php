@@ -1,6 +1,8 @@
     <?php
     
     use App\Http\Controllers\UserController;
+    use App\Http\Controllers\AuthController;
+    use Illuminate\Support\Facades\Route;
 
 
 /**
@@ -8,21 +10,26 @@
  */
 // Route untuk pengunjung yang BELUM login (Guest)
 
-/** 
+Route::get('/', function () {
+    return redirect()->route('login');
+});
+
 // Tampilan Form
-Route::get('/login', [AuthController::class, 'showLoginUser'])->name('login');
-Route::get('/register', [AuthController::class, 'showRegisterUser'])->name('register');
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
 
 // Proses Form (Submit)
-Route::post('/login', [AuthController::class, 'loginUser'])->name('login.submit');
-Route::post('/register', [AuthController::class, 'registerUser'])->name('register.submit');
+Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+Route::post('/register', [AuthController::class, 'register'])->name('register.submit');
 
+// Route untuk pengguna yang SUDAH login via API Session
+Route::middleware('api.auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-// Route untuk pengguna yang SUDAH login (Auth)
-Route::middleware('auth')->group(function () {
-    Route::post('/logout', [AuthController::class, 'logoutUser'])->name('logout');
+    Route::get('/dashboard', function () {
+        return view('dashboard.user_dashboard');
+    })->name('dashboard');
 });
-*/
 
 /**
  * Livewire Views Routes
