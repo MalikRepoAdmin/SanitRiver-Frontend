@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'sanitriver' => [
+        'url' => env('BACKEND_API_URL', 'http://127.0.0.1:8001/api'),
+        'storage' => env('BACKEND_STORAGE_URL', 'http://127.0.0.1:8001/storage'),
+    ],
+
 ];
