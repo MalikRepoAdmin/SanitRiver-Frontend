@@ -1,7 +1,15 @@
 <header class="site-header">
     <div class="site-header-inner">
+        @php
+            $authUser = session('auth_user', []);
+            $displayName = $authUser['username'] ?? $authUser['nama_lengkap'] ?? 'Guest';
+        @endphp
 
-        <a href="{{ route('beranda') }}" class="brand">
+        <a href="{{ route('dashboard') }}"
+           hx-get="{{ route('dashboard') }}"
+           hx-target="#spa-content"
+           hx-push-url="true"
+           class="brand">
             <img src="{{ asset('images/logo.jpeg') }}" alt="Logo SanitRiver" class="brand-logo">
             <div class="brand-text">
                 <span class="brand-name">SanitRiver</span>
@@ -10,12 +18,23 @@
         </a>
 
         <nav class="main-nav">
-            <a href="{{ route('beranda') }}"
-                class="nav-link {{ request()->routeIs('home') ? 'nav-link-active' : '' }}">Beranda</a>
+            <a href="{{ route('dashboard') }}"
+               hx-get="{{ route('dashboard') }}"
+               hx-target="#spa-content"
+               hx-push-url="true"
+               class="nav-link {{ request()->routeIs('dashboard', 'beranda') ? 'nav-link-active' : '' }}">Beranda</a>
+
             <a href="{{ route('sungai.laporan') }}"
-                class="nav-link {{ request()->routeIs('reports.*') ? 'nav-link-active' : '' }}">Laporan Sungai</a>
+               hx-get="{{ route('sungai.laporan') }}"
+               hx-target="#spa-content"
+               hx-push-url="true"
+               class="nav-link {{ request()->routeIs('sungai.laporan') ? 'nav-link-active' : '' }}">Laporan Sungai</a>
+
             <a href="{{ route('sungai.map') }}"
-                class="nav-link {{ request()->routeIs('map.*') ? 'nav-link-active' : '' }}">Peta Sungai</a>
+               hx-get="{{ route('sungai.map') }}"
+               hx-target="#spa-content"
+               hx-push-url="true"
+               class="nav-link {{ request()->routeIs('sungai.map') ? 'nav-link-active' : '' }}">Peta Sungai</a>
         </nav>
 
         <div class="user-menu" id="user-menu">
@@ -24,13 +43,12 @@
                 <i class="bi bi-person-circle user-avatar"></i>
                 <span class="user-info">
                     <span class="user-greeting">Selamat Datang</span>
-                    <span class="user-name">{{ auth()->user()->username ?? 'Guest' }}</span>
+                    <span class="user-name">{{ $displayName }}</span>
                 </span>
                 <i class="bi bi-caret-down-fill user-caret"></i>
             </button>
 
             <div class="user-dropdown" id="user-dropdown">
-
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" class="dropdown-item dropdown-item-button">
@@ -40,6 +58,5 @@
                 </form>
             </div>
         </div>
-
     </div>
 </header>

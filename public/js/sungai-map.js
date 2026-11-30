@@ -1,14 +1,13 @@
-document.addEventListener('DOMContentLoaded', function () {
-    // 1. Ambil elemen wadah peta dan URL API dari atribut data HTML
+window.initSungaiMap = function () {
     const mapElement = document.getElementById('map');
-    if (!mapElement) return;
+    if (!mapElement || mapElement.dataset.initialized === 'true') return;
+    mapElement.dataset.initialized = 'true';
 
     const apiUrl = mapElement.getAttribute('data-api-url');
 
-    // 2. Inisialisasi peta awal (Fokus area tengah Indonesia)
+    // Inisialisasi peta awal (Fokus area tengah Indonesia)
     const map = L.map('map').setView([-2.5489, 118.0149], 5);
 
-    // 3. Tambahkan Basemap OpenStreetMap
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 18,
         attribution: '© OpenStreetMap contributors'
@@ -17,7 +16,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const sungaiLayer = L.geoJSON(null, {
         pointToLayer: function (feature, latlng) {
             const hasName = Boolean(feature.properties.nama);
-
             return L.circleMarker(latlng, {
                 radius: hasName ? 7 : 4,
                 opacity: 1,
@@ -44,67 +42,58 @@ document.addEventListener('DOMContentLoaded', function () {
                 `;
                 layer.bindPopup(htmlPopup);
 
-                // TAMBAHKAN EVENT LISTENER KLIK DI SINI
                 layer.on('click', function () {
-                    // 1. Update Teks di Sidebar
                     const elNama = document.getElementById('sungai-nama');
                     const elTipe = document.getElementById('sungai-tipe');
                     const elAlamat = document.getElementById('sungai-alamat');
                     const elStatus = document.getElementById('sungai-status');
 
-                    if(elNama) elNama.textContent = nama;
-                    if(elTipe) elTipe.textContent = tipe.toUpperCase();
-                    if(elAlamat) elAlamat.textContent = alamat;
-                    if(elStatus) elStatus.textContent = status;
+                    if (elNama) elNama.textContent = nama;
+                    if (elTipe) elTipe.textContent = tipe.toUpperCase();
+                    if (elAlamat) elAlamat.textContent = alamat;
+                    if (elStatus) elStatus.textContent = status;
 
-                    // 2. Update URL Tombol dengan Route Dinamis
                     const btnLapor = document.getElementById('tombol-lapor');
                     if (btnLapor) {
-                        // Simpan template URL asli (yang ada __ID__ nya) ke dalam atribut data sementara
-                        // Hal ini penting agar jika marker di-klik berkali-kali, URL template tidak hilang
                         if (!btnLapor.dataset.urlTemplate) {
                             btnLapor.dataset.urlTemplate = btnLapor.getAttribute('href');
                         }
-
-                        // Ambil template, lalu ganti kata id Placeholder dengan id sebenarnya
                         const urlBaru = btnLapor.dataset.urlTemplate.replace('__ID__', id);
-                        
-                        // Setel URL yang sudah valid ke href tombol
                         btnLapor.setAttribute('href', urlBaru);
+                        btnLapor.setAttribute('hx-get', urlBaru);
                     }
                 });
             }
         }
     }).addTo(map);
 
-    // 5. Fungsi Utama AJAX Bounding Box
     function loadDataSungai() {
         const bounds = map.getBounds();
         const zoom = map.getZoom();
-
         const sw = bounds.getSouthWest();
         const ne = bounds.getNorthEast();
 
-        // Gabungkan base URL API dengan parameter koordinat layar
         const urlWithParams = `${apiUrl}?swLat=${sw.lat}&swLng=${sw.lng}&neLat=${ne.lat}&neLng=${ne.lng}&zoom=${zoom}`;
+        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
 
         fetch(urlWithParams, {
             headers: {
-                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"').getAttribute('content'),
-                'Content-Type': 'application/json'
+                'X-CSRF-TOKEN': csrfToken,
+                'Accept': 'application/json'
             },
         })
             .then(response => response.json())
             .then(data => {
-                sungaiLayer.clearLayers(); // Bersihkan garis lama di luar layar
-                sungaiLayer.addData(data);  // Gambar garis baru yang terlihat
+                sungaiLayer.clearLayers();
+                sungaiLayer.addData(data);
             })
             .catch(error => console.error('Gagal memuat data spasial sungai:', error));
     }
 
-    // 6. Jalankan ulang AJAX setiap kali peta selesai digeser/di-zoom
     map.on('moveend', loadDataSungai);
-
-    // Pemicu pertama kali saat web dibuka
+    setTimeout(() => map.invalidateSize(), 150);
     loadDataSungai();
-});
+};
+
+document.addEventListener('DOMContentLoaded', window.initSungaiMap);
+document.addEventListener('htmx:afterSettle', window.initSungaiMap);

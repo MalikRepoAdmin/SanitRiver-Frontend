@@ -9,25 +9,7 @@
 @endpush
 
 @section('content')
-
-    <div class="map-page">
-
-        {{-- ====== BAGIAN BAWAH: PETA & INFO ====== --}}
-        <div class="map-container">
-
-            {{-- SIDEBAR INFO SUNGAI --}}
-            @include('map.partials.sidebar-info')
-
-            {{-- PETA --}}
-            <div class="map-area">
-                <div id="map" data-api-url="{{ route('api.sungai.bbox') }}">
-                </div>
-            </div>
-
-        </div>
-
-    </div>
-
+   @include('map.partials.map-content')
 @endsection
 
 @push('scripts')

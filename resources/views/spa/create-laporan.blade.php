@@ -1,3 +1,8 @@
+@extends('components.layouts.app')
+
+@section('title', 'Buat Laporan Sungai - SanitRiver')
+
+@section('content')
 <div>
     <div class="container py-5 d-flex justify-content-center">
         <div class="w-100 bg-white" style="max-width: 650px; padding: 40px 20px;">
