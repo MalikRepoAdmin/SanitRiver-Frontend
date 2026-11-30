@@ -3,32 +3,54 @@
     <div class="row align-items-center" style="margin-left: 60px; margin-right: 60px;">
         {{-- Kolom Kiri Logo --}}
         <div class="col-md-4">
-            <div class="d-flex align-items-center gap-2">
+            <a href="{{ route('dashboard') }}"
+               hx-get="{{ route('dashboard') }}"
+               hx-target="#spa-content"
+               hx-push-url="true"
+               class="text-decoration-none text-dark d-flex align-items-center gap-2">
                 <img src="{{ asset('images/logo.jpeg') }}" alt="Foto Logo" style="width: 52px;">
                 <div class="lh-1">
                     <h5 class="mb-0 fw-bold" style="color: #00685F;">SanitRiver</h5>
                     <strong style="font-size: 12px;">Sistem Pemantauan dan Pelaporan<br>kondisi Sungai</strong>
                 </div>
-            </div>
+            </a>
         </div>
-        {{-- Kolom Tengah Menu Navigasi --}}
+
+        {{-- Kolom Tengah Menu Navigasi (SPA via HTMX) --}}
         <div class="col-md-4">
             <div class="d-flex justify-content-center gap-4" id="btn-navbar">
-                <a class="btn" href="/" wire:navigate>Beranda</a>
-                <a class="btn" href="/laporan-sungai" wire:navigate>Laporan Sungai</a>
-                <a class="btn" href="/sungai/map">Peta Sungai</a>
+                <a class="btn"
+                   href="{{ route('dashboard') }}"
+                   hx-get="{{ route('dashboard') }}"
+                   hx-target="#spa-content"
+                   hx-push-url="true">Beranda</a>
+
+                <a class="btn"
+                   href="{{ route('sungai.laporan') }}"
+                   hx-get="{{ route('sungai.laporan') }}"
+                   hx-target="#spa-content"
+                   hx-push-url="true">Laporan Sungai</a>
+
+                <a class="btn"
+                   href="{{ route('sungai.map') }}"
+                   hx-get="{{ route('sungai.map') }}"
+                   hx-target="#spa-content"
+                   hx-push-url="true">Peta Sungai</a>
             </div>
         </div>
 
         {{-- Kolom Kanan Profil Pengguna --}}
         <div class="col-md-4">
             <div class="d-flex justify-content-end align-items-center">
-                
+                @php
+                    $isLoggedIn = session()->has('api_token');
+                    $authUser = session('auth_user', []);
+                    $displayName = $authUser['username'] ?? $authUser['nama_lengkap'] ?? 'Guest';
+                @endphp
+
                 <!-- Wrapper Dropdown -->
                 <div class="dropdown">
-                    <!-- Pemicu Dropdown (Klik pada area ini) -->
                     <div class="d-flex align-items-center gap-2" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="cursor: pointer;">
-                        
                         <!-- Avatar -->
                         <div style="width: 40px; height: 40px; border-radius: 50%; border: 2px solid #00685F; display: flex; align-items: center; justify-content: center;">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00685F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -36,13 +58,13 @@
                                 <circle cx="12" cy="7" r="4"></circle>
                             </svg>
                         </div>
-                        
+
                         <!-- Teks Nama -->
                         <div class="lh-2">
                             <small class="d-block text-muted" style="font-size: 0.75rem;">Selamat Datang</small>
-                            <strong style="font-size: 14px;">{{ Auth::user()->username ?? 'Guest' }}</strong>
+                            <strong style="font-size: 14px;">{{ $displayName }}</strong>
                         </div>
-                        
+
                         <!-- Ikon Panah Bawah -->
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 5px;">
                             <polyline points="6 9 12 15 18 9"></polyline>
@@ -51,8 +73,7 @@
 
                     <!-- Isi Menu Dropdown -->
                     <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 mt-2">
-                        {{-- Jika pengguna BELUM login (Guest) --}}
-                        @guest
+                        @if (!$isLoggedIn)
                             <li>
                                 <a class="dropdown-item" href="{{ route('login') }}">
                                     <i class="bi bi-box-arrow-in-right me-2"></i>Login
@@ -63,13 +84,14 @@
                                     <i class="bi bi-person-plus me-2"></i>Register
                                 </a>
                             </li>
-                        @endguest
-
-                        {{-- Jika pengguna SUDAH login (Auth) --}}
-                        @auth
+                        @else
+                            <li>
+                                <span class="dropdown-item-text text-muted small">
+                                    Role: <strong>{{ strtoupper(session('auth_role', 'user')) }}</strong>
+                                </span>
+                            </li>
                             <li><hr class="dropdown-divider"></li>
                             <li>
-                                <!-- Logout biasanya memerlukan metode POST demi keamanan -->
                                 <form method="POST" action="{{ route('logout') }}">
                                     @csrf
                                     <button type="submit" class="dropdown-item text-danger">
@@ -77,10 +99,9 @@
                                     </button>
                                 </form>
                             </li>
-                        @endauth
+                        @endif
                     </ul>
                 </div>
-
             </div>
         </div>
     </div>

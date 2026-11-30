@@ -27,14 +27,14 @@
 
        <form action="{{ route('login.submit') }}" method="POST">
             @csrf
-            <!-- <div class="mb-3">
+            <div class="mb-3">
                 <label class="form-label fw-semibold" style="font-size: 13px; color: #374151;">Masuk Sebagai</label>
                 <select name="role" class="form-select border-0 shadow-none"
                     style="background-color: #f3f5f9; border-radius: 10px; padding: 12px 16px; font-size: 14px; color: #111827;">
                     <option value="user" {{ old('role', 'user') === 'user' ? 'selected' : '' }}>Pengguna (User)</option>
                     <option value="admin" {{ old('role') === 'admin' ? 'selected' : '' }}>Administrator (Admin)</option>
                 </select>
-            </div> -->
+            </div>
 
             <div class="mb-4">
                 <label class="form-label fw-semibold" style="font-size: 13px; color: #374151;">Username atau Email</label>

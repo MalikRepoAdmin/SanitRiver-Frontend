@@ -45,7 +45,7 @@
     @includeIf('components.layouts.partials.header')
 
     {{-- Blank area: every page fills this section --}}
-    <main class="page-content">
+    <main class="page-content" id="spa-content">
         @yield('content')
     </main>
 
