@@ -2,6 +2,7 @@
 
     use App\Http\Controllers\AuthController;
     use App\Http\Controllers\DashboardController;
+    use App\Http\Controllers\LaporanController;
     use App\Services\SanitRiverApi;
     use Illuminate\Http\Request;
     use Illuminate\Support\Facades\Route;
@@ -68,6 +69,13 @@
             return response($response->body(), $response->status())
                 ->header('Content-Type', 'application/json');
         })->name('proxy.sungai.bbox');
+
+        // 6. Laporan Sungai 
+        Route::get('/sungai/laporan', [LaporanController::class, 'index'])->name('sungai.laporan');
+        Route::get('/sungai/{id}/laporan/create', [LaporanController::class, 'create'])->name('sungai.laporan.create');
+        Route::post('/sungai/{id}/laporan', [LaporanController::class, 'store'])->name('sungai.laporan.store');
+        Route::patch('/sungai/laporan/{id}/status', [LaporanController::class, 'updateStatus'])->name('sungai.laporan.update');
+        Route::delete('/sungai/laporan/{id}', [LaporanController::class, 'destroy'])->name('sungai.laporan.destroy');
     });
     /**
      * Livewire Views Routes

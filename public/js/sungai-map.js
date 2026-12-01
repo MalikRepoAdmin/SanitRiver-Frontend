@@ -58,9 +58,21 @@ window.initSungaiMap = function () {
                         if (!btnLapor.dataset.urlTemplate) {
                             btnLapor.dataset.urlTemplate = btnLapor.getAttribute('href');
                         }
-                        const urlBaru = btnLapor.dataset.urlTemplate.replace('__ID__', id);
+
+                        const baseUrl = btnLapor.dataset.urlTemplate.replace('__ID__', id);
+                        const params = new URLSearchParams({
+                            nama: nama,
+                            alamat: alamat
+                        });
+                        const urlBaru = `${baseUrl}?${params.toString()}`;
+
                         btnLapor.setAttribute('href', urlBaru);
                         btnLapor.setAttribute('hx-get', urlBaru);
+
+                        // Wajib dipanggil agar HTMX membaca ulang perubahan atribut hx-get
+                        if (typeof htmx !== 'undefined') {
+                            htmx.process(btnLapor);
+                        }
                     }
                 });
             }
