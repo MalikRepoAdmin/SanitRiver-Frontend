@@ -49,3 +49,15 @@ Route::get('/sungai-map', [SungaiController::class, 'map'])->name('sungai.map');
 // Route to display Blade page where map placed
 Route::get('/user-dashboard', [SungaiController::class, 'index'])->name('user.dashboard');
 */
+
+// Route::prefix('admin')->name('admin.')->group(function () {
+//     Route::view('/dashboard', 'admin.dashboard')->name('dashboard');
+
+//     Route::view('/users', 'admin.users.index')->name('users.index');
+//     Route::view('/users/create', 'admin.users.create')->name('users.create');
+//     Route::view('/users/{id}/edit', 'admin.users.edit')->name('users.edit');
+
+//     Route::view('/sungai', 'admin.sungai.index')->name('sungai.index');
+//     Route::view('/sungai/create', 'admin.sungai.create')->name('sungai.create');
+//     Route::view('/sungai/{id}/edit', 'admin.sungai.edit')->name('sungai.edit');
+// });
