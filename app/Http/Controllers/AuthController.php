@@ -49,6 +49,9 @@ class AuthController extends Controller
             'auth_user' => $data[$role] ?? [],
         ]);
 
+        if ($role === 'admin'){
+            return redirect()->route('admin.dashboard')->with('success', $response->json('message', 'Login berhasil!'));
+        }
         return redirect()->route('dashboard')->with('success', $response->json('message', 'Login berhasil!'));
     }
 
