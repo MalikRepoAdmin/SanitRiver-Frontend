@@ -8,6 +8,7 @@
     use Illuminate\Support\Facades\Route;
     use App\Http\Controllers\AdminDashboardController;
     use App\Http\Controllers\AdminUserController;
+    use App\Http\Controllers\AdminSungaiController;
 
     Route::get('/', function () {
         return session()->has('api_token')
@@ -64,8 +65,11 @@
             Route::patch('/users/{id}', [AdminUserController::class, 'update'])->name('users.update');
             Route::delete('/users/{id}', [AdminUserController::class, 'destroy'])->name('users.destroy');
 
-            Route::view('/sungai', 'admin.sungai.index')->name('sungai.index');
-            Route::view('/sungai/create', 'admin.sungai.create')->name('sungai.create');
-            Route::view('/sungai/{id}/edit', 'admin.sungai.edit')->name('sungai.edit');
+            Route::get('/sungai', [AdminSungaiController::class, 'index'])->name('sungai.index');
+            Route::get('/sungai/create', [AdminSungaiController::class, 'create'])->name('sungai.create');
+            Route::post('/sungai', [AdminSungaiController::class, 'store'])->name('sungai.store');
+            Route::get('/sungai/{id}/edit', [AdminSungaiController::class, 'edit'])->name('sungai.edit');
+            Route::patch('/sungai/{id}', [AdminSungaiController::class, 'update'])->name('sungai.update');
+            Route::delete('/sungai/{id}', [AdminSungaiController::class, 'destroy'])->name('sungai.destroy');
         });
     });
