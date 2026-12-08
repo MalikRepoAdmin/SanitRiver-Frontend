@@ -6,6 +6,7 @@
     use App\Services\SanitRiverApi;
     use Illuminate\Http\Request;
     use Illuminate\Support\Facades\Route;
+    use App\Http\Controllers\AdminDashboardController;
 
     Route::get('/', function () {
         return session()->has('api_token')
@@ -29,32 +30,6 @@
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
         Route::get('/beranda', [DashboardController::class, 'index'])->name('beranda');
 
-        // 2. Daftar Laporan Sungai (Sementara ambil dari API /laporan-sungais)
-        Route::get('/sungai/laporan', function (Request $request) {
-            $endpoint = $request->filled('search') ? '/laporan-sungais/search' : '/laporan-sungais';
-            $response = SanitRiverApi::client()->get($endpoint, [
-                'search' => $request->query('search'),
-                'q'      => $request->query('search'),
-            ]);
-
-            $data = [
-                'laporansungais' => $response->successful() ? $response->json('data', []) : [],
-            ];
-
-            if ($request->header('HX-Request')) {
-                return view('spa.partials.laporan-content', $data);
-            }
-            return view('spa.laporan-sungai', $data);
-        })->name('sungai.laporan');
-
-        // 3. Form Buat Laporan (Dibutuhkan oleh tombol di sidebar-info.blade.php)
-        Route::get('/sungai/{id}/laporan/create', function (Request $request, $id) {
-            if ($request->header('HX-Request')) {
-                return view('spa.partials.create-laporan-content', ['sungaiId' => $id]);
-            }
-            return view('spa.create-laporan', ['sungaiId' => $id]);
-        })->name('sungai.laporan.create');
-
         // 4. Peta Sungai
         Route::get('/sungai/map', function (Request $request) {
             if ($request->header('HX-Request')) {
@@ -76,16 +51,16 @@
         Route::post('/sungai/{id}/laporan', [LaporanController::class, 'store'])->name('sungai.laporan.store');
         Route::patch('/sungai/laporan/{id}/status', [LaporanController::class, 'updateStatus'])->name('sungai.laporan.update');
         Route::delete('/sungai/laporan/{id}', [LaporanController::class, 'destroy'])->name('sungai.laporan.destroy');
-    });
 
-    Route::prefix('admin')->name('admin.')->group(function () {
-        Route::view('/dashboard', 'admin.dashboard')->name('dashboard');
+        Route::prefix('admin')->name('admin.')->group(function () {
+            Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
 
-        Route::view('/users', 'admin.users.index')->name('users.index');
-        Route::view('/users/create', 'admin.users.create')->name('users.create');
-        Route::view('/users/{id}/edit', 'admin.users.edit')->name('users.edit');
+            Route::view('/users', 'admin.user.index')->name('users.index');
+            Route::view('/users/create', 'admin.user.create')->name('users.create');
+            Route::view('/users/{id}/edit', 'admin.user.edit')->name('users.edit');
 
-        Route::view('/sungai', 'admin.sungai.index')->name('sungai.index');
-        Route::view('/sungai/create', 'admin.sungai.create')->name('sungai.create');
-        Route::view('/sungai/{id}/edit', 'admin.sungai.edit')->name('sungai.edit');
+            Route::view('/sungai', 'admin.sungai.index')->name('sungai.index');
+            Route::view('/sungai/create', 'admin.sungai.create')->name('sungai.create');
+            Route::view('/sungai/{id}/edit', 'admin.sungai.edit')->name('sungai.edit');
+        });
     });
