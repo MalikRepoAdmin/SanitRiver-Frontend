@@ -10,15 +10,15 @@
     </div>
 
     @if (session('success'))
-        <div class="alert alert-success py-2 small mb-3">
-            {{ session('success') }}
-        </div>
+    <div class="alert alert-success py-2 small mb-3">
+        {{ session('success') }}
+    </div>
     @endif
 
     @if ($errors->any())
-        <div class="alert alert-danger py-2 small mb-3">
-            {{ $errors->first() }}
-        </div>
+    <div class="alert alert-danger py-2 small mb-3">
+        {{ $errors->first() }}
+    </div>
     @endif
 
     <div class="card card-admin p-4">
@@ -26,41 +26,48 @@
             <div class="col-md-5 d-flex gap-2">
                 <div class="d-flex align-items-center input-group-custom flex-grow-1">
                     <i class="fa-solid fa-magnifying-glass text-muted"></i>
-                    <input type="text"
-                           name="search"
-                           value="{{ $search ?? '' }}"
-                           class="form-control border-0 shadow-none bg-transparent"
-                           placeholder="Cari nama, username, email, atau domisili..."
-                           style="font-size: 14px;">
+                    <input type="search"
+                        name="search"
+                        value="{{ $search ?? '' }}"
+                        class="form-control border-0 shadow-none bg-transparent"
+                        placeholder="Cari nama, username, email, atau domisili..."
+                        style="font-size: 14px;"
+                        hx-get="{{ route('admin.users.index') }}"
+                        hx-trigger="input changed delay:400ms, search"
+                        hx-target="#user-table-container"
+                        hx-select="#user-table-container"
+                        hx-swap="outerHTML"
+                        hx-push-url="true">
                 </div>
-                <button type="submit" class="btn btn-light border px-3">Cari</button>
+                <!-- <button type="submit" class="btn btn-light border px-3">Cari</button>
                 @if (!empty($search))
-                    <a href="{{ route('admin.users.index') }}" class="btn btn-light border px-3">Reset</a>
-                @endif
+                <a href="{{ route('admin.users.index') }}" class="btn btn-light border px-3">Reset</a>
+                @endif -->
             </div>
         </form>
 
-        <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
-                <thead class="table-light">
-                    <tr style="font-size: 13px; color: #4b5563;">
-                        <th>No</th>
-                        <th>Nama Lengkap</th>
-                        <th>Username</th>
-                        <th>Email</th>
-                        <th>Domisili</th>
-                        <th class="text-end">Aksi</th>
-                    </tr>
-                </thead>
-                <tbody style="font-size: 14px;">
-                    @forelse ($users as $index => $user)
+        <div id="user-table-container">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr style="font-size: 13px; color: #4b5563;">
+                            <th>No</th>
+                            <th>Nama Lengkap</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Domisili</th>
+                            <th class="text-end">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody style="font-size: 14px;">
+                        @forelse ($users as $index => $user)
                         @php
-                            $userId = $user['user_id'] ?? $user['id'];
+                        $userId = $user['user_id'] ?? $user['id'];
                         @endphp
                         <tr>
                             <td>{{ $index + 1 }}</td>
                             <td class="fw-semibold">{{ $user['nama_lengkap'] ?? $user['name'] ?? '-' }}</td>
-                            <td>{{ !empty($user['username']) ? '@' . ltrim($user['username'], '@') : '-' }}</td>
+                            <td>{{ !empty($user['username']) ? ltrim($user['username'], ) : '-' }}</td>
                             <td>{{ $user['email'] ?? '-' }}</td>
                             <td>{{ $user['domisili'] ?? '-' }}</td>
                             <td class="text-end">
@@ -76,15 +83,16 @@
                                 </form>
                             </td>
                         </tr>
-                    @empty
+                        @empty
                         <tr>
                             <td colspan="6" class="text-center text-muted py-4">
                                 Belum ada data user yang ditemukan.
                             </td>
                         </tr>
-                    @endforelse
-                </tbody>
-            </table>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 </x-layouts.admin>

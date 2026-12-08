@@ -47,7 +47,7 @@ class AdminSungaiController extends Controller
             $items  = array_slice($allItems, $offset, $perPage);
         }
 
-        $sungais = new LengthAwarePaginator(
+        $sungais = (new LengthAwarePaginator(
             $items,
             $total,
             $perPage,
@@ -56,7 +56,7 @@ class AdminSungaiController extends Controller
                 'path'  => $request->url(),
                 'query' => $request->query(),
             ]
-        );
+        ))->withQueryString();
 
         return view('admin.sungai.index', [
             'sungais' => $sungais,
