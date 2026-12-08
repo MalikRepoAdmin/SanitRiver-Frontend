@@ -195,7 +195,7 @@
                             </small>
                         </div>
                         <h5 class="fw-bold mb-3" style="color: #1a202c; line-height: 1.4;">
-                            {{ $sungai['nama_sungai'] ?? 'Tanpa Nama' }}
+                            {{ $sungai['nama_sungai']  ?? 'Tanpa Nama' }}
                         </h5>
                     </div>
                 </div>

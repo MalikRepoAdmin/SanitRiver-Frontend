@@ -13,7 +13,7 @@
                     </div>
                     <span class="badge rounded-pill" style="background-color: #e6f4f1; color: #00685F;">Aktif</span>
                 </div>
-                <h2 class="fw-bold mb-1">3.450</h2>
+                <h2 class="fw-bold mb-1">{{ number_format($totalUsers ?? 0, 0, ',', '.') }}</h2>
                 <p class="text-muted mb-0" style="font-size: 14px;">Total Pengguna Terdaftar</p>
             </div>
         </div>
@@ -26,7 +26,7 @@
                     </div>
                     <span class="badge rounded-pill" style="background-color: #dbeafe; color: #1e40af;">Terdata</span>
                 </div>
-                <h2 class="fw-bold mb-1">142</h2>
+                <h2 class="fw-bold mb-1">{{ number_format($totalSungai ?? 0, 0, ',', '.') }}</h2>
                 <p class="text-muted mb-0" style="font-size: 14px;">Total Titik Sungai</p>
             </div>
         </div>
@@ -39,7 +39,7 @@
                     </div>
                     <span class="badge rounded-pill" style="background-color: #ffe4e6; color: #be123c;">Prioritas</span>
                 </div>
-                <h2 class="fw-bold mb-1">18</h2>
+                <h2 class="fw-bold mb-1">{{ number_format($totalTercemar ?? 0, 0, ',', '.') }}</h2>
                 <p class="text-muted mb-0" style="font-size: 14px;">Laporan Sungai Tercemar</p>
             </div>
         </div>
