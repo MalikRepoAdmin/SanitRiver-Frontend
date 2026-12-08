@@ -1,4 +1,8 @@
 <x-layouts.admin title="Edit Data Sungai - SanitRiver">
+    @php
+        $targetSungaiId = $sungai['sungai_id'] ?? $sungai['id'] ?? request()->route('id');
+    @endphp
+
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
             <h4 class="fw-bold mb-1">Edit Data Sungai</h4>
@@ -10,15 +14,15 @@
     </div>
 
     <div class="card card-admin p-4 p-md-5" style="max-width: 750px;">
-        <form action="#" method="POST" enctype="multipart/form-data">
+        <form action="{{ route('admin.sungai.update', $targetSungaiId) }}" method="POST" enctype="multipart/form-data">
             @csrf
-            @method('PUT')
+            @method('PATCH')
 
             <div class="mb-4">
                 <label class="form-label fw-semibold" style="font-size: 13px; color: #374151;">Nama Sungai</label>
                 <div class="d-flex align-items-center input-group-custom">
                     <i class="fa-solid fa-water" style="color: #8c94a3; font-size: 17px;"></i>
-                    <input type="text" class="form-control border-0 shadow-none bg-transparent" name="nama_sungai" value="DAS Citarum Sektor 1" style="font-size: 14px; padding: 12px 10px;" required>
+                    <input type="text" class="form-control border-0 shadow-none bg-transparent" name="nama_sungai" value="{{ old('nama_sungai', $sungai['nama_sungai'] ?? '') }}" style="font-size: 14px; padding: 12px 10px;" required>
                 </div>
             </div>
 
@@ -26,42 +30,7 @@
                 <label class="form-label fw-semibold" style="font-size: 13px; color: #374151;">Alamat / Lokasi</label>
                 <div class="d-flex align-items-center input-group-custom">
                     <i class="fa-solid fa-location-dot" style="color: #8c94a3; font-size: 17px;"></i>
-                    <input type="text" class="form-control border-0 shadow-none bg-transparent" name="alamat" value="Kab. Bandung" style="font-size: 14px; padding: 12px 10px;" required>
-                </div>
-            </div>
-
-            <div class="row gx-4">
-                <div class="col-md-6 mb-4">
-                    <label class="form-label fw-semibold" style="font-size: 13px; color: #374151;">Status Kebersihan</label>
-                    <div class="d-flex align-items-center input-group-custom">
-                        <i class="fa-solid fa-droplet" style="color: #8c94a3; font-size: 17px;"></i>
-                        <select class="form-select border-0 shadow-none bg-transparent" name="status" style="font-size: 14px; padding: 12px 10px;" required>
-                            <option value="Bersih" selected>Bersih</option>
-                            <option value="Cukup Bersih">Cukup Bersih</option>
-                            <option value="Kurang Bersih">Kurang Bersih</option>
-                            <option value="Tercemar">Tercemar</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="col-md-6 mb-4">
-                    <label class="form-label fw-semibold" style="font-size: 13px; color: #374151;">Status Persetujuan</label>
-                    <div class="d-flex align-items-center input-group-custom">
-                        <i class="fa-solid fa-circle-check" style="color: #8c94a3; font-size: 17px;"></i>
-                        <select class="form-select border-0 shadow-none bg-transparent" name="persetujuan" style="font-size: 14px; padding: 12px 10px;" required>
-                            <option value="Terverifikasi" selected>Terverifikasi</option>
-                            <option value="Menunggu">Menunggu</option>
-                            <option value="Ditolak">Ditolak</option>
-                        </select>
-                    </div>
-                </div>
-            </div>
-
-            <div class="mb-4">
-                <label class="form-label fw-semibold" style="font-size: 13px; color: #374151;">Foto Kondisi Sungai <small class="text-muted fw-normal">(Klik gambar untuk mengganti)</small></label>
-                <div class="position-relative w-100 rounded-3" style="height: 220px; border: 1.5px dashed #9ca3af; overflow: hidden; display: flex; align-items: center; justify-content: center; cursor: pointer; background-color: #f9fafb;">
-                    <input type="file" name="foto_sungai" class="position-absolute w-100 h-100" style="opacity: 0; cursor: pointer; z-index: 3;" accept="image/*" onchange="previewImage(event, 'previewEdit')">
-                    <img id="previewEdit" src="{{ asset('images/laporan-1.jpg') }}" alt="Preview" class="position-absolute w-100 h-100" style="object-fit: cover; z-index: 2;">
+                    <input type="text" class="form-control border-0 shadow-none bg-transparent" name="alamat" value="{{ old('alamat', $sungai['alamat'] ?? '') }}" style="font-size: 14px; padding: 12px 10px;" required>
                 </div>
             </div>
 
@@ -73,13 +42,4 @@
             </div>
         </form>
     </div>
-
-    <script>
-        function previewImage(event, targetId) {
-            const img = document.getElementById(targetId);
-            if (event.target.files && event.target.files[0]) {
-                img.src = URL.createObjectURL(event.target.files[0]);
-            }
-        }
-    </script>
 </x-layouts.admin>
