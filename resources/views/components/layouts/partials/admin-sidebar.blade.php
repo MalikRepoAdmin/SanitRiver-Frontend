@@ -19,9 +19,13 @@
         </a>
     </nav>
 
-    <div class="border-top pt-3">
-        <a href="/" class="btn btn-outline-secondary w-100 btn-sm rounded-3">
-            <i class="fa-solid fa-arrow-left me-1"></i> Ke Halaman Utama
-        </a>
+    <div class="mt-auto pt-3 border-top">
+        <form action="{{ route('logout') }}" method="POST" onsubmit="return confirm('Keluar dari sesi Administrator?')">
+            @csrf
+            <button type="submit" class="btn btn-outline-danger w-100 d-flex align-items-center justify-content-center gap-2 py-2" style="font-size: 13px; border-radius: 10px;">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Keluar & Ke Halaman Utama</span>
+            </button>
+        </form>
     </div>
 </aside>
